@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>КазГипроНефтеТранс — о компании и практике</title>
+<style>
+:root{--navy:#0c2340;--navy2:#13335c;--orange:#f08a24;--teal:#1aa3a3;--bg:#f4f6f9;--line:#dde3ea;--text:#1a2430;--muted:#66738a;--r:14px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;color:var(--text);background:#fff;line-height:1.6}
+h1,h2,h3,p{margin:0}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+
+/* Навигация */
+.nav{position:sticky;top:0;z-index:20;background:rgba(12,35,64,.96);backdrop-filter:blur(8px);color:#fff}
+.nav-in{display:flex;align-items:center;gap:26px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.06em}
+.logo i{padding:0 8px;height:34px;border-radius:8px;background:linear-gradient(135deg,var(--orange),#ffb14d);display:grid;place-items:center;font-style:normal;font-size:13px;color:var(--navy)}
+.links{display:flex;gap:22px;margin-left:auto;font-size:14.5px;color:#c9d5e6}
+.links a:hover{color:#fff}
+.burger{display:none;margin-left:auto;background:none;border:0;color:#fff;font-size:24px;cursor:pointer}
+
+/* Первый экран */
+.hero{background:linear-gradient(115deg,var(--navy) 0%,var(--navy2) 60%,#1d4a80 100%);color:#fff;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-120px;top:-80px;width:520px;height:520px;border-radius:50%;border:70px solid rgba(240,138,36,.12)}
+.hero-in{padding:90px 22px 70px;position:relative;z-index:1}
+.tag{display:inline-block;background:rgba(240,138,36,.18);color:#ffc27d;font-weight:600;font-size:13px;letter-spacing:.08em;padding:6px 12px;border-radius:20px;margin-bottom:18px}
+.hero h1{font-size:clamp(34px,5vw,58px);line-height:1.08;font-weight:800;letter-spacing:-.01em}
+.hero h1 span{color:var(--orange)}
+.hero p{max-width:640px;color:#c9d5e6;font-size:18px;margin:18px 0 30px}
+.btn{display:inline-block;background:var(--orange);color:var(--navy);font-weight:700;padding:13px 24px;border-radius:10px}
+.btn.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.35);margin-left:10px}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:56px}
+.nums div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:var(--r);padding:18px}
+.nums b{display:block;font-size:34px;color:#fff;line-height:1.1}
+.nums span{color:#aebcd2;font-size:14px}
+
+/* Секции */
+.sec{padding:84px 0}
+.alt{background:var(--bg)}
+.kick{color:var(--orange);font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+h2{font-size:clamp(28px,3.2vw,40px);font-weight:800;color:var(--navy);margin:8px 0 14px;line-height:1.15}
+.lead{color:var(--muted);font-size:17px;max-width:760px;margin-bottom:38px}
+.two{display:grid;grid-template-columns:1.15fr 1fr;gap:44px;align-items:start}
+.text p+p{margin-top:14px}
+.box{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.box h3{color:var(--navy);font-size:18px;margin-bottom:12px}
+ul.check{list-style:none;padding:0;margin:0;display:grid;gap:9px}
+ul.check li{padding-left:28px;position:relative}
+ul.check li::before{content:"✓";position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;background:rgba(26,163,163,.14);color:var(--teal);font-size:12px;font-weight:800;display:grid;place-items:center}
+
+/* История */
+.timeline{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:34px;position:relative}
+.timeline::before{content:"";position:absolute;left:0;right:0;top:15px;height:3px;background:var(--line)}
+.tl{position:relative;padding:40px 14px 0 0}
+.tl::before{content:"";position:absolute;top:7px;left:0;width:19px;height:19px;border-radius:50%;background:#fff;border:4px solid var(--orange)}
+.tl b{display:block;color:var(--navy);font-size:22px}
+.tl span{color:var(--muted);font-size:14px}
+
+/* Карточки */
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px;transition:.2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(12,35,64,.08);border-color:#c9d3df}
+.card .ic{font-size:30px;margin-bottom:10px}
+.card h3{color:var(--navy);font-size:18px;margin-bottom:8px}
+.card p{color:var(--muted);font-size:15px}
+.design{columns:2;column-gap:40px;margin-top:26px;padding:0;list-style:none;counter-reset:d}
+.design li{break-inside:avoid;padding:10px 0 10px 44px;position:relative;border-bottom:1px solid var(--line);counter-increment:d}
+.design li::before{content:counter(d,decimal-leading-zero);position:absolute;left:0;top:10px;font-weight:800;color:var(--orange)}
+
+/* Отделы */
+.deps-tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.deps-tools button{font:inherit;font-size:14px;border:1px solid var(--line);background:#fff;border-radius:20px;padding:7px 15px;cursor:pointer}
+.deps-tools button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.deps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.dep{background:#fff;border:1px solid var(--line);border-left:4px solid var(--c,var(--navy));border-radius:var(--r);padding:18px 20px;cursor:pointer}
+.dep h3{font-size:16.5px;color:var(--navy);display:flex;justify-content:space-between;gap:10px}
+.dep h3::after{content:"+";color:var(--orange);font-size:20px;line-height:1}
+.dep.open h3::after{content:"–"}
+.dep small{color:var(--muted);font-size:13px}
+.dep p{display:none;color:#3c4a5c;font-size:14.5px;margin-top:10px}
+.dep.open p{display:block}
+.dep.me{background:linear-gradient(135deg,#fff7ee,#fff);border-color:#f6c58f}
+.dep .badge{display:inline-block;background:var(--orange);color:#fff;font-size:11.5px;font-weight:700;border-radius:20px;padding:2px 9px;margin-top:6px}
+.note{color:var(--muted);font-size:13.5px;margin-top:18px}
+
+/* Практика */
+.cycle{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:30px 0}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px;position:relative}
+.step .n{width:38px;height:38px;border-radius:10px;background:var(--navy);color:#fff;font-weight:800;display:grid;place-items:center;margin-bottom:12px}
+.step:not(:last-child)::after{content:"→";position:absolute;right:-14px;top:30px;color:var(--orange);font-size:22px;font-weight:800}
+.step:last-child::after{content:"↺";position:absolute;right:16px;top:20px;color:var(--orange);font-size:24px;font-weight:800}
+.step h3{color:var(--navy);font-size:17px;margin-bottom:6px}
+.step p{color:var(--muted);font-size:14.5px}
+.info{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.info div{background:var(--navy);color:#fff;border-radius:var(--r);padding:18px}
+.info b{display:block;font-size:26px;color:var(--orange)}
+.info span{color:#c9d5e6;font-size:14px}
+
+/* Контакты */
+.contact p{font-size:17px;margin-bottom:14px}
+.contact span{display:block;color:var(--muted);font-size:12.5px;text-transform:uppercase;letter-spacing:.1em}
+.map{border-radius:var(--r);overflow:hidden;border:1px solid var(--line);min-height:340px;background:var(--bg)}
+.map iframe{width:100%;height:100%;min-height:340px;border:0;display:block}
+
+footer{background:var(--navy);color:#aebcd2;font-size:14px;padding:26px 0}
+.foot-in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.up{position:fixed;right:20px;bottom:20px;width:46px;height:46px;border-radius:50%;background:var(--orange);color:var(--navy);display:grid;place-items:center;font-weight:800;opacity:0;pointer-events:none;transition:.2s}
+.up.on{opacity:1;pointer-events:auto}
+
+@media (max-width:960px){
+  .two,.grid4,.grid3,.deps,.cycle,.info,.nums{grid-template-columns:1fr 1fr}
+  .timeline{grid-template-columns:1fr 1fr;row-gap:20px}.timeline::before{display:none}
+  .design{columns:1}
+  .burger{display:block}
+  .links{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:0;background:var(--navy)}
+  .links.open{display:flex}.links a{padding:13px 22px;border-top:1px solid rgba(255,255,255,.08)}
+  .step::after{display:none}
+}
+@media (max-width:600px){ .two,.grid4,.grid3,.deps,.cycle,.info,.nums{grid-template-columns:1fr} .btn.ghost{margin:10px 0 0} }
+@media (max-width:600px){
+  .hero h1{font-size:clamp(18px,6.8vw,34px);overflow-wrap:anywhere}
+  .logo{font-size:clamp(11.5px,3.7vw,14px);letter-spacing:0;min-width:0}
+  .nav-in{gap:12px}
+  .two>*{min-width:0}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a href="#top" class="logo"><i>КГНТ</i>КазГипроНефтеТранс</a>
+    <nav class="links" id="links">
+      <a href="#about">О компании</a><a href="#services">Услуги</a><a href="#markets">Направления</a>
+      <a href="#deps">Отделы</a><a href="#practice">Практика</a><a href="#contacts">Контакты</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Меню">☰</button>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap hero-in">
+    <span class="tag">УЧЕБНЫЙ ПРОЕКТ О КОМПАНИИ · НЕ ОФИЦИАЛЬНЫЙ САЙТ</span>
+    <h1>КазГипроНефтеТранс —<br>проектируем <span>нефтегазовые</span> объекты Казахстана</h1>
+    <p>Одна из ведущих инжиниринговых компаний Казахстана: проектирование, поставки оборудования, строительство и управление проектами для нефтегазовой, энергетической и гражданской отраслей.</p>
+    <a href="#about" class="btn">О компании</a><a href="#practice" class="btn ghost">Моя практика</a>
+    <div class="nums">
+      <div><b data-to="50">0</b><span>лет на рынке</span></div>
+      <div><b data-to="1800">0</b><span>объектов спроектировано и введено</span></div>
+      <div><b data-to="500">0</b><span>специалистов в штате</span></div>
+      <div><b data-to="14">0</b><span>млн человеко-часов без инцидентов</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="about">
+  <div class="wrap">
+    <div class="kick">О компании</div>
+    <h2>От проектного бюро до EPC-компании</h2>
+    <div class="two">
+      <div class="text">
+        <p>Компания появилась 20 мая 1974 года как <b>Специальное проектно-конструкторское бюро</b> для проектирования объектов снабжения нефтепродуктами. За полвека бюро выросло в крупную инжиниринговую компанию.</p>
+        <p>Сегодня КГНТ (ТОО «Инжиниринговая компания «КазГипроНефтеТранс») ведёт проекты «под ключ» по модели <b>EPC</b>: проектирование, поставки и строительство. Компания работает в нефтегазовой, энергетической и химической отраслях, а также проектирует гражданские объекты.</p>
+        <p>Для крупных международных проектов КГНТ создавал совместные предприятия с мировыми инжиниринговыми компаниями. Компания регулярно подтверждает соответствие международным системам менеджмента качества, охраны труда и экологии. Главный приоритет во всех направлениях — <b>безопасность</b>.</p>
+      </div>
+      <div class="box">
+        <h3>КГНТ — член отраслевых объединений</h3>
+        <ul class="check">
+          <li>Ассоциация KAZENERGY</li>
+          <li>Национальная палата предпринимателей «Атамекен»</li>
+          <li>Союз инжиниринговых компаний РК</li>
+          <li>Союз нефтесервисных компаний РК</li>
+          <li>Учредитель Казахстанской ассоциации управления проектами</li>
+        </ul>
+      </div>
+    </div>
+    <div class="timeline">
+      <div class="tl"><b>1974</b><span>создано Специальное проектно-конструкторское бюро</span></div>
+      <div class="tl"><b>2010</b><span>совместное предприятие для крупных международных проектов</span></div>
+      <div class="tl"><b>2014</b><span>совместная инжиниринговая компания в Великобритании</span></div>
+      <div class="tl"><b>2016</b><span>совместное предприятие в Казахстане</span></div>
+      <div class="tl"><b>2026</b><span>более 50 лет и 1800 объектов</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="services">
+  <div class="wrap">
+    <div class="kick">Услуги</div>
+    <h2>Полный цикл EPC</h2>
+    <p class="lead">Компания сопровождает объект на всех этапах — от первых изысканий до ввода в эксплуатацию и модернизации.</p>
+    <div class="grid4">
+      <div class="card"><div class="ic">📐</div><h3>Проектирование и изыскания</h3><p>Изыскания, технико-экономические обоснования, проектно-сметная и рабочая документация.</p></div>
+      <div class="card"><div class="ic">📦</div><h3>Управление поставками</h3><p>Подбор и закупка оборудования и материалов для строящихся объектов.</p></div>
+      <div class="card"><div class="ic">🏗</div><h3>Строительство</h3><p>Строительство объектов и контроль качества работ на площадке.</p></div>
+      <div class="card"><div class="ic">📊</div><h3>Управление проектами</h3><p>Планирование сроков, бюджета и рисков, координация всех участников проекта.</p></div>
+    </div>
+    <ul class="design">
+      <li>Исследования, предпроектная подготовка и сбор исходных данных</li>
+      <li>Комплексные инженерные изыскания</li>
+      <li>Технико-экономические обоснования</li>
+      <li>Авторский и технический надзор</li>
+      <li>Проектно-сметная и рабочая документация, адаптация зарубежных проектов к нормам РК</li>
+      <li>Нормативно-техническая документация для государства и отрасли</li>
+      <li>Рекультивация земель и землеустройство</li>
+      <li>Адаптация международных стандартов для Казахстана</li>
+      <li>Исполнительная документация при строительстве</li>
+      <li>Экспертиза разделов проектной документации</li>
+      <li>Лазерное сканирование объектов</li>
+      <li>3D-моделирование</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="markets">
+  <div class="wrap">
+    <div class="kick">Направления</div>
+    <h2>Какие объекты проектирует КГНТ</h2>
+    <p class="lead">Шесть основных рынков, на которых работает компания.</p>
+    <div class="grid3">
+      <div class="card"><div class="ic">🛢</div><h3>Месторождения нефти и газа</h3><p>Обустройство месторождений: системы сбора, подготовки и хранения сырья, реконструкция и модернизация.</p></div>
+      <div class="card"><div class="ic">🔧</div><h3>Магистральные трубопроводы</h3><p>Нефте- и газопроводы протяжённостью сотни километров — самый экономичный способ транспортировки.</p></div>
+      <div class="card"><div class="ic">⚓</div><h3>Терминалы, порты, нефтебазы</h3><p>Морские терминалы, базы сжиженного газа, нефтебазы и склады нефтепродуктов.</p></div>
+      <div class="card"><div class="ic">⚗️</div><h3>Нефтехимия и переработка</h3><p>Нефтепереработка, газопереработка и химические производства.</p></div>
+      <div class="card"><div class="ic">⚡</div><h3>Энергетика и гражданские объекты</h3><p>Энергетические объекты, а также здания и сооружения гражданского назначения.</p></div>
+      <div class="card"><div class="ic">♻️</div><h3>Энергия из отходов</h3><p>Комплексы, которые получают энергию при переработке отходов.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="deps">
+  <div class="wrap">
+    <div class="kick">Структура</div>
+    <h2>Отделы компании</h2>
+    <p class="lead">В компании работает много отделов: каждый отвечает за свою часть проекта. Нажмите на отдел, чтобы прочитать, чем он занимается.</p>
+    <div class="deps-tools" id="depTools">
+      <button data-g="" class="on">Все</button><button data-g="p">Проектные</button><button data-g="m">Управление и поставки</button><button data-g="s">Обеспечение</button>
+    </div>
+    <div class="deps" id="depList"></div>
+    <p class="note">Структура показана в упрощённом виде для учебного проекта; точные названия отделов в компании могут отличаться.</p>
+  </div>
+</section>
+
+<section class="sec" id="practice">
+  <div class="wrap">
+    <div class="kick">Моя практика</div>
+    <h2>Работа с документацией в КГНТ</h2>
+    <p class="lead">Павлюченко Кирилл Анатольевич, специальность «Техник информационных систем». Практика: работа с документами — от внесения данных до сдачи в архив.</p>
+    <div class="info">
+      <div><b>08:00–12:00</b><span>время практики</span></div>
+      <div><b>4 часа</b><span>в день</span></div>
+      <div><b>399</b><span>документов максимум в одном деле</span></div>
+      <div><b>4 шага</b><span>рабочий цикл, по кругу</span></div>
+    </div>
+    <div class="cycle">
+      <div class="step"><div class="n">1</div><h3>Внесение в таблицу</h3><p>Переношу данные из бумажных документов в электронную таблицу и сверяю, чтобы не было ошибок.</p></div>
+      <div class="step"><div class="n">2</div><h3>Подсчёт и обложка</h3><p>Считаю документы и ввожу их по порядку номеров, раскладываю листы и вкладываю в обложку.</p></div>
+      <div class="step"><div class="n">3</div><h3>Кольцевание</h3><p>Отношу документы на переплёт пружиной, забираю и проверяю, что все листы на месте.</p></div>
+      <div class="step"><div class="n">4</div><h3>Архив</h3><p>Сдаю переплетённые документы в архив — и беру следующую пачку.</p></div>
+    </div>
+    <div class="two">
+      <div class="text">
+        <p>Проектная компания выпускает огромное количество документации: чертежи, сметы, пояснительные записки, договоры. Чтобы любой документ можно было найти через годы, его нужно <b>правильно зарегистрировать, переплести и сдать в архив</b>.</p>
+        <p>Моя работа — часть этого процесса. Электронная таблица, которую я заполняю, работает как маленькая информационная система: по номеру, дате или названию сразу видно, где лежит документ.</p>
+      </div>
+      <div class="box">
+        <h3>Что я получил на практике</h3>
+        <ul class="check">
+          <li>Понял, как устроен документооборот в большой компании</li>
+          <li>Научился быстро и без ошибок вносить данные в таблицу</li>
+          <li>Использую сортировку и фильтры для проверки данных</li>
+          <li>Узнал, как документы переплетают и хранят в архиве</li>
+          <li>Стал внимательнее и аккуратнее в работе</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="contacts">
+  <div class="wrap two">
+    <div class="contact">
+      <div class="kick">Контакты</div>
+      <h2>Где находится компания</h2>
+      <p><span>Адрес</span>г. Алматы, пр. Райымбека, 160А</p>
+      <p><span>Телефон</span>+7 727 258 35 67</p>
+      <p><span>Почта</span>info@kgnt.kz</p>
+      <p><span>Официальный сайт</span><a href="https://www.kgnt.kz" target="_blank" rel="noopener" style="color:var(--orange);font-weight:600">www.kgnt.kz</a></p>
+    </div>
+    <div class="map"><iframe title="Карта" loading="lazy"
+      src="https://yandex.kz/map-widget/v1/?text=%D0%90%D0%BB%D0%BC%D0%B0%D1%82%D1%8B%2C%20%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82%20%D0%A0%D0%B0%D0%B9%D1%8B%D0%BC%D0%B1%D0%B5%D0%BA%D0%B0%2C%20160%D0%90&z=16"></iframe></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <span>Учебный проект студента Almaty Polytechnic College, 2026. Не является официальным сайтом компании.</span>
+    <span>Информация о компании — по материалам сайта kgnt.kz</span>
+  </div>
+</footer>
+<a href="#top" class="up" id="up">↑</a>
+
+<script>
+/* Меню на телефоне */
+const links = document.getElementById('links');
+document.getElementById('burger').onclick = () => links.classList.toggle('open');
+links.querySelectorAll('a').forEach(a => a.onclick = () => links.classList.remove('open'));
+
+/* Счётчики на первом экране */
+const nums = document.querySelectorAll('[data-to]');
+new IntersectionObserver((es, ob) => es.forEach(e => {
+  if (!e.isIntersecting) return; ob.disconnect();
+  nums.forEach(n => { const to = +n.dataset.to, t0 = performance.now();
+    (function tick(t){ const k = Math.min(1, (t - t0) / 1400); n.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))).toLocaleString('ru-RU') + (k === 1 ? '+' : ''); if (k < 1) requestAnimationFrame(tick); })(t0); });
+})).observe(document.querySelector('.nums'));
+
+/* Отделы */
+const DEPS = [
+  ['p','Технологический отдел','Разрабатывает технологическую часть: как сырьё движется, хранится и перерабатывается на объекте.'],
+  ['p','Отдел трубопроводов','Проектирует магистральные и внутриплощадочные трубопроводы, рассчитывает их прочность.'],
+  ['p','Архитектурно-строительный отдел','Проектирует здания и сооружения объекта, их конструкции и фундаменты.'],
+  ['p','Электротехнический отдел','Отвечает за электроснабжение, освещение и защиту оборудования.'],
+  ['p','Отдел автоматизации (КИПиА)','Проектирует системы контроля и автоматического управления объектом.'],
+  ['p','Отдел инженерных изысканий','Изучает местность: геодезию, грунты и климат до начала проектирования.'],
+  ['p','Сметный отдел','Считает стоимость строительства и составляет сметы.'],
+  ['p','Отдел 3D-моделирования','Создаёт цифровые 3D-модели объектов и проводит лазерное сканирование.'],
+  ['m','Управление проектами','Планирует сроки и бюджет, координирует работу всех отделов по проекту.'],
+  ['m','Отдел закупок и поставок','Подбирает и закупает оборудование и материалы для объектов.'],
+  ['m','Отдел строительства','Организует и контролирует строительные работы на площадке.'],
+  ['m','Отдел качества (ИСМ)','Следит за соблюдением стандартов качества, охраны труда и экологии.'],
+  ['s','Отдел выпуска документации и архив','Регистрирует, переплетает и хранит проектную и рабочую документацию. Здесь проходит моя практика.', true],
+  ['s','Отдел информационных технологий','Обслуживает компьютеры, сеть, программы для проектирования и почту.'],
+  ['s','Отдел кадров','Подбор персонала, оформление сотрудников и обучение.'],
+  ['s','Бухгалтерия и финансы','Учёт, расчёты с заказчиками и поставщиками, зарплата.'],
+  ['s','Юридический отдел','Договоры, проверка документов и правовая поддержка проектов.'],
+  ['s','Служба охраны труда','Инструктажи и контроль безопасности сотрудников.']
+];
+const COL = { p:'var(--navy)', m:'var(--teal)', s:'var(--orange)' };
+const NAME = { p:'Проектный блок', m:'Управление и поставки', s:'Обеспечение' };
+const list = document.getElementById('depList');
+function renderDeps(g){
+  list.innerHTML = DEPS.filter(d => !g || d[0] === g).map(([k, h, p, me]) =>
+    `<div class="dep${me ? ' me open' : ''}" style="--c:${COL[k]}"><h3>${h}</h3><small>${NAME[k]}</small>${me ? '<br><span class="badge">моя практика</span>' : ''}<p>${p}</p></div>`).join('');
+}
+renderDeps('');
+list.onclick = e => { const d = e.target.closest('.dep'); if (d) d.classList.toggle('open'); };
+document.getElementById('depTools').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  document.querySelectorAll('#depTools button').forEach(x => x.classList.toggle('on', x === b));
+  renderDeps(b.dataset.g);
+};
+
+/* Кнопка «наверх» */
+const up = document.getElementById('up');
+addEventListener('scroll', () => up.classList.toggle('on', scrollY > 600));
+</script>
+</body>
+</html>
